@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Family Service Operations Cleanup | Opportunity Brief</title>
+  <style>
+    :root {
+      --ink: #17211f;
+      --muted: #66736e;
+      --line: #d8ded9;
+      --paper: #fbfbf7;
+      --panel: #ffffff;
+      --soft: #f0f4ef;
+      --green: #276149;
+      --green-2: #3e8a68;
+      --blue: #235f7e;
+      --gold: #bc842a;
+      --red: #a94835;
+      --charcoal: #22302d;
+      --shadow: 0 18px 48px rgba(31, 44, 39, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(23, 33, 31, 0.1);
+      background: rgba(251, 251, 247, 0.9);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: conic-gradient(from 140deg, var(--green), var(--blue), var(--gold), var(--green));
+      font-size: 14px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 680;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    .nav a:hover,
+    .nav a:focus {
+      background: var(--soft);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .hero {
+      min-height: calc(100svh - 58px);
+      display: grid;
+      align-items: center;
+      padding: 54px 22px 34px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(39, 97, 73, 0.12), transparent 34%),
+        linear-gradient(315deg, rgba(188, 132, 42, 0.13), transparent 35%),
+        var(--paper);
+    }
+
+    .hero-grid {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);
+      gap: 42px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .topbar-inner > *,
+    .hero-grid > *,
+    .wrap > * {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 780;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: 0;
+      line-height: 1.05;
+      margin: 0;
+      overflow-wrap: break-word;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6.8vw, 82px);
+      max-width: 880px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4.2vw, 52px);
+      max-width: 760px;
+    }
+
+    h3 {
+      font-size: 21px;
+    }
+
+    .hero-copy {
+      margin: 20px 0 0;
+      max-width: 710px;
+      color: #3d4945;
+      font-size: clamp(18px, 2.1vw, 23px);
+      line-height: 1.42;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      border: 1px solid var(--ink);
+      border-radius: 7px;
+      padding: 12px 16px;
+      font-weight: 760;
+      color: var(--ink);
+      background: transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .btn.primary {
+      color: white;
+      background: var(--ink);
+      box-shadow: 0 10px 24px rgba(23, 33, 31, 0.18);
+    }
+
+    .btn:hover,
+    .btn:focus {
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(23, 33, 31, 0.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .motion-stage {
+      min-height: 520px;
+      position: relative;
+      padding: 22px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+      background:
+        linear-gradient(180deg, rgba(240, 244, 239, 0.92), rgba(255, 255, 255, 0.9));
+      min-width: 0;
+    }
+
+    .stage-head,
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stage-toggle {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .stage-toggle:focus {
+      outline: 2px solid rgba(35, 95, 126, 0.32);
+      outline-offset: 2px;
+    }
+
+    .sequence {
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(216, 222, 217, 0.8) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(216, 222, 217, 0.8) 1px, transparent 1px),
+        #fcfdf9;
+      background-size: 36px 36px;
+      border: 1px solid rgba(23, 33, 31, 0.09);
+    }
+
+    .sequence.paused * {
+      animation-play-state: paused !important;
+    }
+
+    .node {
+      position: absolute;
+      width: 154px;
+      min-height: 74px;
+      border-radius: 8px;
+      border: 1px solid rgba(23, 33, 31, 0.16);
+      background: white;
+      box-shadow: 0 12px 30px rgba(31, 44, 39, 0.1);
+      padding: 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .node span:first-child {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 740;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .node strong {
+      font-size: 16px;
+      line-height: 1.15;
+    }
+
+    .node.owner {
+      left: 26px;
+      top: 36px;
+      border-color: rgba(169, 72, 53, 0.38);
+      animation: pulseRisk 4s ease-in-out infinite;
+    }
+
+    .node.cleanup {
+      left: calc(50% - 77px);
+      top: 136px;
+      border-color: rgba(35, 95, 126, 0.36);
+      animation: liftCenter 5.5s ease-in-out infinite;
+    }
+
+    .node.system {
+      right: 26px;
+      bottom: 42px;
+      border-color: rgba(39, 97, 73, 0.36);
+      animation: pulseGood 4.8s ease-in-out infinite;
+    }
+
+    .flow-line {
+      position: absolute;
+      height: 3px;
+      left: 168px;
+      right: 170px;
+      top: 172px;
+      background: linear-gradient(90deg, var(--red), var(--blue), var(--green));
+      transform-origin: left;
+      animation: drawLine 4.2s ease-in-out infinite;
+    }
+
+    .flow-line.second {
+      top: auto;
+      bottom: 112px;
+      left: calc(50% + 62px);
+      right: 168px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      animation-delay: 0.7s;
+    }
+
+    .stat-chip {
+      position: absolute;
+      border-radius: 8px;
+      border: 1px solid rgba(23, 33, 31, 0.13);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 10px 12px;
+      box-shadow: 0 14px 28px rgba(31, 44, 39, 0.1);
+      display: grid;
+      gap: 2px;
+      animation: drift 7s ease-in-out infinite;
+    }
+
+    .stat-chip b {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .stat-chip span {
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 150px;
+    }
+
+    .chip-a {
+      left: 34px;
+      bottom: 34px;
+    }
+
+    .chip-b {
+      right: 32px;
+      top: 32px;
+      animation-delay: -2.2s;
+    }
+
+    .chip-c {
+      left: calc(50% - 92px);
+      bottom: 26px;
+      animation-delay: -4s;
+    }
+
+    .stage-caption {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 360px;
+      overflow-wrap: break-word;
+    }
+
+    .progress {
+      flex: 1;
+      height: 8px;
+      background: #e7ebe5;
+      border-radius: 99px;
+      overflow: hidden;
+      min-width: 120px;
+    }
+
+    .progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--green), var(--blue), var(--gold));
+      animation: progress 8s linear infinite;
+    }
+
+    section {
+      padding: 82px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 470px;
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi {
+      background: var(--panel);
+      border: 1px solid rgba(23, 33, 31, 0.12);
+      border-radius: var(--radius);
+      padding: 20px;
+      min-height: 172px;
+      display: grid;
+      align-content: space-between;
+      box-shadow: 0 10px 28px rgba(31, 44, 39, 0.06);
+    }
+
+    .kpi strong {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1;
+      color: var(--green);
+    }
+
+    .kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .thesis-band {
+      background: var(--charcoal);
+      color: white;
+    }
+
+    .thesis-band .eyebrow,
+    .thesis-band .muted {
+      color: #c3d3ca;
+    }
+
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 38px;
+      align-items: start;
+    }
+
+    .big-quote {
+      font-size: clamp(30px, 4.5vw, 54px);
+      line-height: 1.08;
+      font-weight: 810;
+      margin: 0;
+      max-width: 650px;
+    }
+
+    .proof-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .proof-list li {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 16px;
+      color: #f6faf6;
+    }
+
+    .proof-list b {
+      color: #ffffff;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .competitor {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid rgba(23, 33, 31, 0.12);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-height: 260px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 12px;
+    }
+
+    .competitor::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      border-radius: 8px 8px 0 0;
+      background: var(--accent, var(--green));
+    }
+
+    .competitor .price {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .competitor p {
+      margin: 0;
+      color: #4d5b56;
+      font-size: 14px;
+    }
+
+    .fit-meter {
+      align-self: end;
+      height: 8px;
+      background: #e7ece7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .fit-meter span {
+      display: block;
+      height: 100%;
+      width: var(--fit);
+      background: var(--accent, var(--green));
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .offer {
+      background: var(--panel);
+      border: 1px solid rgba(23, 33, 31, 0.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 12px 34px rgba(31, 44, 39, 0.07);
+    }
+
+    .offer.hero-offer {
+      border-color: rgba(39, 97, 73, 0.36);
+      box-shadow: 0 18px 48px rgba(39, 97, 73, 0.16);
+    }
+
+    .pill {
+      display: inline-flex;
+      width: fit-content;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 790;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .price-line {
+      font-size: 31px;
+      line-height: 1;
+      font-weight: 820;
+    }
+
+    .offer ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #495653;
+    }
+
+    .offer li + li {
+      margin-top: 8px;
+    }
+
+    .calculator {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(340px, 1.05fr);
+      gap: 24px;
+      align-items: stretch;
+      background: var(--panel);
+      border: 1px solid rgba(23, 33, 31, 0.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(31, 44, 39, 0.08);
+    }
+
+    .control-stack {
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 720;
+      margin-bottom: 10px;
+    }
+
+    .field output {
+      color: var(--ink);
+      font-weight: 820;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+    }
+
+    .calc-result {
+      border-radius: 8px;
+      background: #f6f8f4;
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .result-main {
+      display: grid;
+      gap: 7px;
+    }
+
+    .result-main strong {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1;
+      color: var(--green);
+    }
+
+    .result-main span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-result {
+      background: white;
+      border: 1px solid rgba(23, 33, 31, 0.1);
+      border-radius: 7px;
+      padding: 12px;
+    }
+
+    .mini-result b {
+      display: block;
+      font-size: 20px;
+    }
+
+    .mini-result span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 9px 11px;
+      font-weight: 760;
+    }
+
+    .tab[aria-selected="true"] {
+      color: white;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .channel-panel {
+      background: var(--panel);
+      border: 1px solid rgba(23, 33, 31, 0.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      min-height: 270px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .channel-panel p {
+      margin: 12px 0 0;
+      color: #4e5a57;
+      font-size: 17px;
+    }
+
+    .channel-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .channel-points li {
+      border-left: 4px solid var(--green);
+      padding: 11px 12px;
+      background: #f6f8f4;
+      border-radius: 0 7px 7px 0;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      counter-reset: step;
+    }
+
+    .step {
+      counter-increment: step;
+      position: relative;
+      background: var(--panel);
+      border: 1px solid rgba(23, 33, 31, 0.12);
+      border-radius: var(--radius);
+      padding: 24px;
+      min-height: 330px;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .step::before {
+      content: counter(step);
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--green);
+      font-weight: 820;
+    }
+
+    .step ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #4b5854;
+    }
+
+    .step li + li {
+      margin-top: 8px;
+    }
+
+    .decision {
+      background: #f4f0e6;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .pin-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pin-list li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(23, 33, 31, 0.11);
+      border-radius: 8px;
+    }
+
+    .pin-list b {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: white;
+      font-size: 13px;
+    }
+
+    .pin-list span {
+      color: #3e4a46;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 560ms ease, transform 560ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulseRisk {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-8px) rotate(1deg);
+      }
+    }
+
+    @keyframes liftCenter {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    @keyframes pulseGood {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    @keyframes drawLine {
+      0% {
+        transform: scaleX(0.08);
+        opacity: 0.4;
+      }
+      45%,
+      70% {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scaleX(0.08);
+        opacity: 0.4;
+      }
+    }
+
+    @keyframes drift {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes progress {
+      0% {
+        transform: scaleX(0);
+      }
+      100% {
+        transform: scaleX(1);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .thesis-grid,
+      .calculator,
+      .channel-panel,
+      .decision-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-panel {
+        order: -1;
+      }
+
+      .motion-stage {
+        min-height: 440px;
+      }
+
+      .kpi-grid,
+      .offer-grid,
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .map-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner,
+      .hero-grid,
+      .wrap {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .topbar-inner,
+      .nav,
+      .hero-grid,
+      .hero-grid > *,
+      .hero-panel,
+      .motion-stage,
+      h1,
+      .hero-copy {
+        max-width: min(560px, calc(100vw - 120px));
+        max-width: min(560px, calc(100svw - 120px));
+        width: min(560px, calc(100vw - 120px));
+        width: min(560px, calc(100svw - 120px));
+      }
+
+      .topbar-inner {
+        width: 100vw;
+        width: 100svw;
+      }
+
+      .topbar {
+        position: static;
+      }
+
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        max-width: calc(100vw - 44px);
+        max-width: calc(100svw - 44px);
+      }
+
+      .nav a {
+        font-size: 12px;
+        padding: 8px 8px;
+        overflow-wrap: anywhere;
+      }
+
+      .hero {
+        padding-top: 28px;
+        overflow: hidden;
+      }
+      }
+
+      h1 {
+        font-size: 36px;
+        max-width: 100%;
+      }
+
+      .motion-stage {
+        padding: 14px;
+      }
+
+      .stage-head {
+        align-items: start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .stage-title {
+        overflow-wrap: anywhere;
+      }
+
+      .sequence {
+        min-height: 0;
+        overflow: visible;
+        display: grid;
+        gap: 8px;
+        padding: 8px;
+      }
+
+      .node {
+        position: relative;
+        inset: auto;
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        animation: none;
+      }
+
+      .node.owner {
+        left: auto;
+        top: auto;
+      }
+
+      .node.cleanup {
+        left: auto;
+        top: auto;
+        transform: none;
+      }
+
+      .node.system {
+        right: auto;
+        bottom: auto;
+      }
+
+      .flow-line,
+      .flow-line.second {
+        display: none;
+      }
+
+      .stat-chip {
+        position: relative;
+        inset: auto;
+        margin: 0;
+        width: auto;
+        animation: none;
+      }
+
+      .stage-footer {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .progress {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .kpi-grid,
+      .offer-grid,
+      .timeline,
+      .map-grid,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero-grid,
+      .hero-grid > *,
+      .hero-panel,
+      .motion-stage,
+      h1,
+      .hero-copy {
+        width: 300px !important;
+        max-width: 300px !important;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-grid,
+      .hero-grid > *,
+      .hero-panel,
+      .motion-stage,
+      h1,
+      .hero-copy {
+        width: 260px !important;
+        max-width: 260px !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .hero-actions,
+      .stage-toggle,
+      .tabs,
+      .calculator {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      section,
+      .hero {
+        padding: 32px 0;
+      }
+
+      .wrap,
+      .hero-grid,
+      .topbar-inner {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">FS</span>
+        <span>Family Service Ops Cleanup</span>
+      </div>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#demand">Demand</a>
+        <a href="#competition">Competition</a>
+        <a href="#offer">Offer</a>
+        <a href="#math">Math</a>
+        <a href="#go-to-market">Go-to-market</a>
+        <a href="#decision">Decision</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Opportunity brief for a potential partner</p>
+          <h1>Build the operations cleanup business that family service firms already need.</h1>
+          <p class="hero-copy">
+            The market is not asking for another AI agency. It is asking for someone who understands owner-run service businesses, cleans up the messy operating layer, and leaves the team with systems that keep working.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#decision">View the partner case</a>
+            <a class="btn" href="#offer">See the offer stack</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Animated opportunity summary">
+          <div class="motion-stage">
+            <div class="stage-head">
+              <span class="stage-title">Remotion-style opportunity loop</span>
+              <button class="stage-toggle" type="button" aria-pressed="false" aria-label="Pause animation" id="motionToggle">
+                <span aria-hidden="true">II</span>
+              </button>
+            </div>
+            <div class="sequence" id="sequence">
+              <div class="flow-line"></div>
+              <div class="flow-line second"></div>
+              <div class="node owner">
+                <span>Today</span>
+                <strong>The owner is the system</strong>
+              </div>
+              <div class="node cleanup">
+                <span>6 weeks</span>
+                <strong>Audit, rebuild, hand over</strong>
+              </div>
+              <div class="node system">
+                <span>Outcome</span>
+                <strong>Workflows run without them</strong>
+              </div>
+              <div class="stat-chip chip-a">
+                <b>20-30%</b>
+                <span>Revenue leakage often tied to operational bottlenecks</span>
+              </div>
+              <div class="stat-chip chip-b">
+                <b>68%</b>
+                <span>Owner time spent working in the business</span>
+              </div>
+              <div class="stat-chip chip-c">
+                <b>$6-12K</b>
+                <span>Productized sprint price window</span>
+              </div>
+            </div>
+            <div class="stage-footer">
+              <p class="stage-caption">
+                This is the page's motion layer: a lightweight interactive storyboard using Remotion timing principles without making your partner wait for a video render.
+              </p>
+              <div class="progress" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="demand">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Part 1</p>
+            <h2>The demand is real, named, and financially painful.</h2>
+          </div>
+          <p>
+            The best sign is not that owners like automation. It is that they already describe the problem in the exact language this business can sell.
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi reveal">
+            <strong data-count="85" data-suffix="%">0%</strong>
+            <span>Small business owners working while on vacation, according to the source brief's Xero survey note.</span>
+          </article>
+          <article class="kpi reveal">
+            <strong data-count="48" data-suffix="%">0%</strong>
+            <span>Owners experiencing burnout every month in the source brief's Capital One signal.</span>
+          </article>
+          <article class="kpi reveal">
+            <strong data-count="51" data-suffix="%">0%</strong>
+            <span>Owners struggling to streamline operations for growth in the source brief's Intuit signal.</span>
+          </article>
+          <article class="kpi reveal">
+            <strong data-count="87" data-suffix="%">0%</strong>
+            <span>SMEs saying yes or maybe to AI-driven operational insights in the source brief's Revenued signal.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="thesis-band">
+      <div class="wrap thesis-grid">
+        <div class="reveal">
+          <p class="eyebrow">The core insight</p>
+          <p class="big-quote">Buying better software does not fix a broken business process.</p>
+          <p class="muted">
+            Field-service tools prove there is budget in this market. They also expose the gap: owners pay for platforms and still need someone to map, simplify, automate, document, and train.
+          </p>
+        </div>
+        <ul class="proof-list">
+          <li class="reveal"><b>The pain:</b> scheduling chaos, inbox dependence, owner bottlenecks, undocumented decisions, and fragile handoffs.</li>
+          <li class="reveal"><b>The money:</b> a $2M business losing 20-30% to chaos has a $400K-$600K annual problem.</li>
+          <li class="reveal"><b>The wedge:</b> a 6-week sprint is easier to buy than a fractional COO and more useful than another tool demo.</li>
+          <li class="reveal"><b>The moat:</b> operator credibility from a real family freight business, not generic AI consultancy language.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="competition">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Part 2</p>
+            <h2>The lane is less crowded than the AI noise suggests.</h2>
+          </div>
+          <p>
+            The true competition is not the loudest category. It is the trusted operational alternatives a family service owner already understands.
+          </p>
+        </div>
+
+        <div class="map-grid">
+          <article class="competitor reveal" style="--accent:#235f7e; --fit:86%;">
+            <h3>Fractional COOs</h3>
+            <div class="price">$10K-$20K/month</div>
+            <p>Closest substitute, but usually priced for larger firms and structured as ongoing embedded work.</p>
+            <div class="fit-meter" aria-label="High overlap"><span></span></div>
+          </article>
+          <article class="competitor reveal" style="--accent:#276149; --fit:74%;">
+            <h3>EOS Implementers</h3>
+            <div class="price">$36K-$50K first year</div>
+            <p>Trusted in family business, strong on facilitation, weak on hands-on systems and automation.</p>
+            <div class="fit-meter" aria-label="Medium high overlap"><span></span></div>
+          </article>
+          <article class="competitor reveal" style="--accent:#bc842a; --fit:52%;">
+            <h3>AI Agencies</h3>
+            <div class="price">$2.5K-$15K builds</div>
+            <p>Loud, saturated, tool-led, and often disconnected from trades, transport, and family service reality.</p>
+            <div class="fit-meter" aria-label="Medium overlap"><span></span></div>
+          </article>
+          <article class="competitor reveal" style="--accent:#3e8a68; --fit:45%;">
+            <h3>Software Consultants</h3>
+            <div class="price">$3K-$15K projects</div>
+            <p>Useful implementation partners, but usually tied to one platform rather than the operating model.</p>
+            <div class="fit-meter" aria-label="Medium overlap"><span></span></div>
+          </article>
+          <article class="competitor reveal" style="--accent:#a94835; --fit:38%;">
+            <h3>Business Coaches</h3>
+            <div class="price">$1K-$5K/month</div>
+            <p>Often sell advice and accountability. The gap is actual build, handover, and implementation.</p>
+            <div class="fit-meter" aria-label="Lower overlap"><span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="offer">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Part 3</p>
+            <h2>A productized offer stack, not open-ended consulting.</h2>
+          </div>
+          <p>
+            The partner-ready thesis: start with a paid diagnostic, sell the 6-week cleanup as the hero offer, and only add retainers after trust is earned.
+          </p>
+        </div>
+
+        <div class="offer-grid">
+          <article class="offer reveal">
+            <span class="pill">Front door</span>
+            <h3>Operations Audit</h3>
+            <div class="price-line">$1.5K-$2.5K</div>
+            <p>One structured intake, workflow mapping, bottleneck diagnosis, prioritized action plan, and ROI-ranked automation opportunities.</p>
+            <ul>
+              <li>1-2 weeks from intake to report</li>
+              <li>20-30 page written deliverable</li>
+              <li>5-10 minute Loom walkthrough</li>
+              <li>Expected conversion into Sprint: 30-50%</li>
+            </ul>
+          </article>
+
+          <article class="offer hero-offer reveal">
+            <span class="pill">Hero product</span>
+            <h3>6-Week Cleanup Sprint</h3>
+            <div class="price-line">$6K-$12K</div>
+            <p>Three priority workflows rebuilt so the owner can stop being the dispatch board, memory bank, and escalation path for everything.</p>
+            <ul>
+              <li>Workflow redesign and automation builds</li>
+              <li>AI-assisted SOPs and handover docs</li>
+              <li>Team training session</li>
+              <li>Fixed scope, fixed timeline, fixed outcome</li>
+            </ul>
+          </article>
+
+          <article class="offer reveal">
+            <span class="pill">Back door</span>
+            <h3>Optimization Retainer</h3>
+            <div class="price-line">$1.5K-$3K/mo</div>
+            <p>Light ongoing support after a successful Sprint, with monthly review, tweaks, and new automation opportunities.</p>
+            <ul>
+              <li>Only offered post-Sprint</li>
+              <li>Monthly half-day or video session</li>
+              <li>Bi-weekly check-ins</li>
+              <li>Cap at 5-8 clients to avoid accidental agency sprawl</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="math">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Partner math</p>
+            <h2>The price is small beside the leak.</h2>
+          </div>
+          <p>
+            Adjust the revenue and leakage assumptions to make the pain concrete. The sprint only needs to recover a small slice of the leak to make sense.
+          </p>
+        </div>
+
+        <div class="calculator reveal">
+          <div class="control-stack">
+            <div class="field">
+              <label for="revenue">Annual revenue <output id="revenueOut">$2.0M</output></label>
+              <input id="revenue" type="range" min="750000" max="5000000" value="2000000" step="250000">
+            </div>
+            <div class="field">
+              <label for="leak">Estimated operational leak <output id="leakOut">25%</output></label>
+              <input id="leak" type="range" min="10" max="35" value="25" step="1">
+            </div>
+            <div class="field">
+              <label for="recovery">Recovered in first year <output id="recoveryOut">10%</output></label>
+              <input id="recovery" type="range" min="3" max="25" value="10" step="1">
+            </div>
+          </div>
+
+          <div class="calc-result" aria-live="polite">
+            <div class="result-main">
+              <strong id="annualLeak">$500K</strong>
+              <span>Estimated annual revenue leakage from process bottlenecks and system inefficiency.</span>
+            </div>
+            <div class="result-grid">
+              <div class="mini-result">
+                <b id="recovered">$50K</b>
+                <span>First-year recovery target</span>
+              </div>
+              <div class="mini-result">
+                <b id="sprintShare">24%</b>
+                <span>$12K sprint as share of recovery</span>
+              </div>
+              <div class="mini-result">
+                <b id="payback">2.9 mo</b>
+                <span>Indicative payback period</span>
+              </div>
+            </div>
+            <p class="note">The numbers are directional. The sales point is simple: the offer is priced like a serious implementation, not like a COO replacement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="go-to-market">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Part 4</p>
+            <h2>Written-primary, with motion where it helps close trust.</h2>
+          </div>
+          <p>
+            The strategy does not need a public video creator persona. It needs consistent written proof, referral density, and small doses of video or audio where they do useful work.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Go-to-market channels">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-tab="warm">Warm network</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="content">LinkedIn and newsletter</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="partners">Referral partners</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="media">Selective media</button>
+        </div>
+
+        <article class="channel-panel reveal" id="channelPanel">
+          <div>
+            <h3 id="channelTitle">Warm network</h3>
+            <p id="channelBody">First clients come from people who already trust the operator story. This is where the first three audits should come from.</p>
+          </div>
+          <ul class="channel-points" id="channelPoints">
+            <li>List 50 operators, accountants, brokers, customers, suppliers, and family-business contacts.</li>
+            <li>Offer 3 pilot audits in the first 60 days in exchange for a reflection and permission to describe the work publicly.</li>
+            <li>Use the results as case studies before trying to win cold inbound.</li>
+          </ul>
+        </article>
+
+        <div class="timeline" style="margin-top: 24px;">
+          <article class="step reveal">
+            <h3>Days 1-14</h3>
+            <ul>
+              <li>Rewrite LinkedIn headline and About section.</li>
+              <li>Package the Operations Audit into a one-page offer.</li>
+              <li>Set up Beehiiv, Calendly, and a simple landing page.</li>
+              <li>Build the warm contact list.</li>
+            </ul>
+          </article>
+          <article class="step reveal">
+            <h3>Days 15-45</h3>
+            <ul>
+              <li>Publish 4 posts per week from real operator experience.</li>
+              <li>Send 5 warm outreach notes per week.</li>
+              <li>Send 5 referral partner research notes per week.</li>
+              <li>Book 3 pilot audits by day 45.</li>
+            </ul>
+          </article>
+          <article class="step reveal">
+            <h3>Days 46-90</h3>
+            <ul>
+              <li>Run 3 audits and document what changes.</li>
+              <li>Publish 3 anonymized case studies.</li>
+              <li>Write one long-form Operations Cleanup framework piece.</li>
+              <li>Convert 1-2 audits into paid Sprint engagements.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="decision" class="decision">
+      <div class="wrap decision-grid">
+        <div class="reveal">
+          <p class="eyebrow">Decision view</p>
+          <h2>The business is viable if the first 90 days prove distribution.</h2>
+          <p class="note">
+            The strongest version of this business is not "AI automation for SMEs." It is "I help family service businesses clean up operations so the owner can take a week off without the wheels falling off."
+          </p>
+        </div>
+        <ul class="pin-list">
+          <li class="reveal"><b>1</b><span><strong>Demand is validated.</strong> The pain is named, costly, and already admitted by the buyer.</span></li>
+          <li class="reveal"><b>2</b><span><strong>The gap is real.</strong> Fractional COOs are too expensive, EOS does not implement, and AI agencies speak the wrong language.</span></li>
+          <li class="reveal"><b>3</b><span><strong>The offer should stay productized.</strong> Audit, Sprint, then optional retainer. No hourly work and no custom pricing drift.</span></li>
+          <li class="reveal"><b>4</b><span><strong>The content strategy can stay written-primary.</strong> Add Loom walkthroughs, guest podcasts, and optional audio newsletter only where they add leverage.</span></li>
+          <li class="reveal"><b>5</b><span><strong>The real test is consistency.</strong> First paying client by day 90 is plausible if warm outreach happens while the content base compounds.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const formatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0
+    });
+
+    function compactMoney(value) {
+      if (value >= 1000000) return "$" + (value / 1000000).toFixed(value % 1000000 === 0 ? 0 : 1) + "M";
+      if (value >= 1000) return "$" + Math.round(value / 1000) + "K";
+      return formatter.format(value);
+    }
+
+    function updateMath() {
+      const revenue = Number(document.getElementById("revenue").value);
+      const leak = Number(document.getElementById("leak").value);
+      const recovery = Number(document.getElementById("recovery").value);
+      const annualLeak = revenue * (leak / 100);
+      const recovered = annualLeak * (recovery / 100);
+      const sprint = 12000;
+      const sprintShare = recovered > 0 ? Math.round((sprint / recovered) * 100) : 0;
+      const paybackMonths = recovered > 0 ? (sprint / recovered) * 12 : 0;
+
+      document.getElementById("revenueOut").textContent = compactMoney(revenue).replace("$", "$");
+      document.getElementById("leakOut").textContent = leak + "%";
+      document.getElementById("recoveryOut").textContent = recovery + "%";
+      document.getElementById("annualLeak").textContent = compactMoney(annualLeak);
+      document.getElementById("recovered").textContent = compactMoney(recovered);
+      document.getElementById("sprintShare").textContent = sprintShare + "%";
+      document.getElementById("payback").textContent = paybackMonths.toFixed(1) + " mo";
+    }
+
+    document.querySelectorAll("input[type='range']").forEach((input) => {
+      input.addEventListener("input", updateMath);
+    });
+    updateMath();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          if (entry.target.matches(".kpi")) animateCount(entry.target.querySelector("strong"));
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(".reveal, .kpi").forEach((el) => observer.observe(el));
+
+    function animateCount(el) {
+      if (!el || el.dataset.done) return;
+      el.dataset.done = "true";
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || "";
+      const start = performance.now();
+      const duration = 900;
+
+      function frame(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    const channelData = {
+      warm: {
+        title: "Warm network",
+        body: "First clients come from people who already trust the operator story. This is where the first three audits should come from.",
+        points: [
+          "List 50 operators, accountants, brokers, customers, suppliers, and family-business contacts.",
+          "Offer 3 pilot audits in the first 60 days in exchange for a reflection and permission to describe the work publicly.",
+          "Use the results as case studies before trying to win cold inbound."
+        ]
+      },
+      content: {
+        title: "LinkedIn and newsletter",
+        body: "Written-primary works because this buyer researches, scans, asks peers, and increasingly asks AI tools for consultant shortlists.",
+        points: [
+          "Publish 4-5 posts per week anchored in real Trengrove-style operating stories.",
+          "Mirror weekly long-form thinking into a newsletter for compounding trust.",
+          "Use specific teardown posts, tool reviews, and operator lessons instead of broad AI thought leadership."
+        ]
+      },
+      partners: {
+        title: "Referral partners",
+        body: "Accountants, bookkeepers, brokers, associations, suppliers, EOS Implementers, and software consultants already see the mess.",
+        points: [
+          "Send 5 personal research notes per week.",
+          "Position as a useful resource before asking for referrals.",
+          "Build a durable network of people who hear about operational pain before anyone searches Google."
+        ]
+      },
+      media: {
+        title: "Selective media",
+        body: "This is where Remotion and async video belong: not as influencer theatre, but as trust compression and partner-facing storytelling.",
+        points: [
+          "Add Loom walkthroughs to every audit and Sprint handover.",
+          "Use guest podcast appearances after 2-3 case studies exist.",
+          "Turn this page's animated sequence into a short Remotion export later for proposals, LinkedIn carousels, and sales calls."
+        ]
+      }
+    };
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => item.setAttribute("aria-selected", "false"));
+        tab.setAttribute("aria-selected", "true");
+        const data = channelData[tab.dataset.tab];
+        document.getElementById("channelTitle").textContent = data.title;
+        document.getElementById("channelBody").textContent = data.body;
+        document.getElementById("channelPoints").innerHTML = data.points.map((point) => `<li>${point}</li>`).join("");
+      });
+    });
+
+    const motionToggle = document.getElementById("motionToggle");
+    const sequence = document.getElementById("sequence");
+    motionToggle.addEventListener("click", () => {
+      const paused = sequence.classList.toggle("paused");
+      motionToggle.setAttribute("aria-pressed", String(paused));
+      motionToggle.setAttribute("aria-label", paused ? "Resume animation" : "Pause animation");
+      motionToggle.querySelector("span").textContent = paused ? ">" : "II";
+    });
+  </script>
+</body>
+</html>
